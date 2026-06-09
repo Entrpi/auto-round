@@ -154,7 +154,7 @@ stages:
                 pip install --upgrade twine
                 PUBLISH_TARGET="${{ parameters.publishTarget }}"
                 if [ "${PUBLISH_TARGET}" == "testpypi" ]; then
-                  twine upload --repository-url https://test.pypi.org/legacy/ $(Pipeline.Workspace)/dist/*
+                  twine upload --repository-url https://test.pypi.org/legacy/ $(Pipeline.Workspace)/dist/auto_round_lib-*
                 else
-                  twine upload $(Pipeline.Workspace)/dist/*
+                  twine upload $(Pipeline.Workspace)/dist/auto_round_lib-*
                 fi
